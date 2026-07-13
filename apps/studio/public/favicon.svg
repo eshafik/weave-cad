@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Technurah Weave CAD">
+  <!-- A woven interlacement: warp threads under weft threads, over and under,
+       the way a 2/2 twill actually crosses. Reads as fabric even at 16px. -->
+  <rect width="32" height="32" rx="7" fill="#1e1e22"/>
+  <g>
+    <!-- vertical warp threads -->
+    <rect x="5"  y="4" width="4" height="24" rx="2" fill="#c9a227"/>
+    <rect x="14" y="4" width="4" height="24" rx="2" fill="#c9a227"/>
+    <rect x="23" y="4" width="4" height="24" rx="2" fill="#c9a227"/>
+    <!-- horizontal weft threads, drawn over/under to interlace -->
+    <rect x="4" y="5"  width="24" height="4" rx="2" fill="#e8dcc3"/>
+    <rect x="4" y="14" width="24" height="4" rx="2" fill="#e8dcc3"/>
+    <rect x="4" y="23" width="24" height="4" rx="2" fill="#e8dcc3"/>
+    <!-- re-lay the warp segments that should sit ON TOP of the weft, so the
+         threads look genuinely interlaced rather than just crossed -->
+    <rect x="5"  y="4"  width="4" height="5" rx="2" fill="#c9a227"/>
+    <rect x="14" y="13" width="4" height="5" rx="2" fill="#c9a227"/>
+    <rect x="23" y="22" width="4" height="5" rx="2" fill="#c9a227"/>
+    <rect x="14" y="4"  width="4" height="5" rx="2" fill="#c9a227"/>
+    <rect x="23" y="13" width="4" height="5" rx="2" fill="#c9a227"/>
+    <rect x="5"  y="22" width="4" height="5" rx="2" fill="#c9a227"/>
+  </g>
+</svg>

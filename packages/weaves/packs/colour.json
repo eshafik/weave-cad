@@ -1,0 +1,72 @@
+{
+  "pack": "colour",
+  "version": 1,
+  "weaves": [
+    {
+      "id": "houndstooth",
+      "name": "Houndstooth",
+      "category": "colour",
+      "verified": true,
+      "spec": { "kind": "twill", "up": [2], "down": [2] },
+      "note": "Look closely: the WEAVE is nothing but a plain 2/2 twill. The tooth is not in the structure and it is not in the colour — it emerges from the two interacting. Four dark, four light in both directions, over a 4×4 twill, gives a pattern that repeats over 8×8. That is a colour-and-weave effect.",
+      "suggest": {
+        "epi": 100,
+        "ppi": 100,
+        "warp": ["charcoal", "charcoal", "charcoal", "charcoal", "ivory", "ivory", "ivory", "ivory"],
+        "weft": ["charcoal", "charcoal", "charcoal", "charcoal", "ivory", "ivory", "ivory", "ivory"]
+      }
+    },
+    {
+      "id": "gingham",
+      "name": "Gingham check",
+      "category": "colour",
+      "verified": true,
+      "spec": { "kind": "plain" },
+      "note": "Plain weave, blocks of colour both ways. Where dark crosses dark you get solid dark; where light crosses light, solid light; and where they cross each other you get a half-tone that is neither. Three tones from two colours.",
+      "suggest": {
+        "epi": 104,
+        "ppi": 100,
+        "warp": ["indigo", "indigo", "indigo", "indigo", "ivory", "ivory", "ivory", "ivory"],
+        "weft": ["indigo", "indigo", "indigo", "indigo", "ivory", "ivory", "ivory", "ivory"]
+      }
+    },
+    {
+      "id": "pinstripe",
+      "name": "Pin stripe",
+      "category": "colour",
+      "verified": true,
+      "spec": { "kind": "twill", "up": [2], "down": [2] },
+      "note": "A colour repeat in the warp only. The weft stays one colour, so the stripes run vertically and the twill texture runs through them undisturbed.",
+      "suggest": {
+        "epi": 112,
+        "ppi": 92,
+        "warp": ["charcoal", "charcoal", "charcoal", "charcoal", "charcoal", "ivory"],
+        "weft": ["charcoal"]
+      }
+    },
+    {
+      "id": "log-cabin",
+      "name": "Log cabin",
+      "category": "colour",
+      "verified": true,
+      "spec": { "kind": "plain" },
+      "note": "Plain weave, alternating dark/light one thread at a time — in blocks, with the phase flipped between one block and the next. Where a warp block meets a weft block in the same phase you see vertical stripes; where the phases disagree you see horizontal ones. Same yarn, same weave, same everything: only the phase differs. A favourite first lesson in colour-and-weave.",
+      "suggest": {
+        "epi": 96,
+        "ppi": 96,
+        "warp": [
+          "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory",
+          "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory",
+          "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal",
+          "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal"
+        ],
+        "weft": [
+          "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory",
+          "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory",
+          "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal",
+          "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal", "ivory", "charcoal"
+        ]
+      }
+    }
+  ]
+}

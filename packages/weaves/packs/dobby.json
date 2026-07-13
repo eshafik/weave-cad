@@ -1,0 +1,24 @@
+{
+  "pack": "dobby",
+  "version": 1,
+  "weaves": [
+    {
+      "id": "waffle-5",
+      "name": "Waffle (5 shafts)",
+      "category": "dobby",
+      "verified": false,
+      "spec": { "kind": "waffle", "harness": 5 },
+      "note": "Point-drafted in both directions, with the floats lengthening toward the centre of each cell. Those long floats are the point: they let the cloth pull up into ridges and hollows, which is what makes a waffle towel absorbent.",
+      "suggest": { "epi": 72, "ppi": 68, "warp": ["ivory"], "weft": ["ivory"] }
+    },
+    {
+      "id": "waffle-7",
+      "name": "Waffle (7 shafts)",
+      "category": "dobby",
+      "verified": false,
+      "spec": { "kind": "waffle", "harness": 7 },
+      "note": "A bigger cell, deeper hollows, longer floats — and a looser cloth. Waffle is a trade-off between texture and stability, and the harness count is the dial.",
+      "suggest": { "epi": 64, "ppi": 60, "warp": ["ecru"], "weft": ["ecru"] }
+    }
+  ]
+}

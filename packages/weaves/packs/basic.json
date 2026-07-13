@@ -1,0 +1,69 @@
+{
+  "pack": "basic",
+  "version": 1,
+  "weaves": [
+    {
+      "id": "plain",
+      "name": "Plain weave",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "plain" },
+      "note": "Over one, under one. Nothing floats, so it is the firmest and most stable weave there is — and the one every other weave is measured against.",
+      "suggest": { "epi": 104, "ppi": 100, "warp": ["ecru"], "weft": ["indigo"] }
+    },
+    {
+      "id": "basket-2x2",
+      "name": "2×2 basket (matt)",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "basket", "warpGroup": 2, "weftGroup": 2 },
+      "note": "Plain weave with the threads doubled up. The same interlacement at twice the scale: softer, looser, and quicker to weave.",
+      "suggest": { "epi": 92, "ppi": 88, "warp": ["ecru"], "weft": ["olive"] }
+    },
+    {
+      "id": "basket-3x3",
+      "name": "3×3 basket (panama)",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "basket", "warpGroup": 3, "weftGroup": 3 },
+      "note": "Groups of three. Very loose and drapey — the tripled floats mean far fewer interlacements holding the cloth together.",
+      "suggest": { "epi": 84, "ppi": 80, "warp": ["ivory"], "weft": ["crimson"] }
+    },
+    {
+      "id": "hopsack-2x3",
+      "name": "Hopsack 2×3",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "basket", "warpGroup": 2, "weftGroup": 3 },
+      "note": "An unbalanced basket: two ends against three picks. The unevenness gives the cloth a subtle directional grain.",
+      "suggest": { "epi": 92, "ppi": 76, "warp": ["olive"], "weft": ["ecru"] }
+    },
+    {
+      "id": "warp-rib",
+      "name": "Warp rib",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "rib", "axis": "warp", "group": 2 },
+      "note": "Ends grouped, picks single. The warp covers the weft entirely, and the cloth forms cords running across it — the structure behind grosgrain and poplin.",
+      "suggest": { "epi": 120, "ppi": 60, "warp": ["crimson"], "weft": ["crimson"] }
+    },
+    {
+      "id": "weft-rib",
+      "name": "Weft rib",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "rib", "axis": "weft", "group": 2 },
+      "note": "The same idea turned ninety degrees: the cords run up the cloth instead of across it.",
+      "suggest": { "epi": 60, "ppi": 120, "warp": ["indigo"], "weft": ["indigo"] }
+    },
+    {
+      "id": "gauze-open",
+      "name": "Open weave (gauze)",
+      "category": "basic",
+      "verified": true,
+      "spec": { "kind": "plain" },
+      "note": "The same plain weave, simply set far apart. The yarn no longer fills its slot, so you see straight through it. Nothing about the STRUCTURE changed — density did all the work.",
+      "suggest": { "epi": 30, "ppi": 28, "warp": ["ivory"], "weft": ["ivory"] }
+    }
+  ]
+}

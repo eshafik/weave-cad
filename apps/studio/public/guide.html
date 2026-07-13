@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Technurah Weave CAD — User Guide</title>
+    <style>
+      :root {
+        --bg: #17171a;
+        --panel: #1e1e22;
+        --card: #22222a;
+        --line: #34343c;
+        --text: #e6e6ec;
+        --dim: #a6a6b2;
+        --accent: #c9a227;
+        --accent-soft: #e0c153;
+        --warn: #e0663c;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      a { color: var(--accent-soft); }
+
+      .wrap {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        max-width: 1180px;
+        margin: 0 auto;
+        gap: 40px;
+        padding: 0 24px;
+      }
+
+      /* --- table of contents --- */
+      nav.toc {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        max-height: 100vh;
+        overflow-y: auto;
+        padding: 28px 0;
+      }
+      nav.toc .brand {
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+        margin-bottom: 4px;
+      }
+      nav.toc .brand span { color: var(--accent); }
+      nav.toc .tag { color: var(--dim); font-size: 12px; margin-bottom: 20px; }
+      nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+      nav.toc li { margin: 0; }
+      nav.toc a {
+        display: block;
+        padding: 5px 10px 5px 12px;
+        color: var(--dim);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        font-size: 14px;
+      }
+      nav.toc a:hover { color: var(--text); border-left-color: var(--line); }
+
+      /* --- content --- */
+      main { padding: 40px 0 120px; min-width: 0; }
+      h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+      .lede { font-size: 18px; color: var(--dim); margin: 0 0 8px; max-width: 60ch; }
+      section { margin-top: 56px; scroll-margin-top: 20px; }
+      section > h2 {
+        font-size: 25px;
+        margin: 0 0 4px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      .kicker { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+      h3 { font-size: 18px; margin: 30px 0 6px; }
+      p { margin: 10px 0; max-width: 68ch; }
+      ul, ol { max-width: 66ch; padding-left: 22px; }
+      li { margin: 6px 0; }
+      strong { color: #fff; }
+
+      kbd {
+        display: inline-block;
+        background: #2c2c34;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 1px 7px;
+        font: 13px ui-monospace, "SF Mono", Menlo, monospace;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .term { color: var(--accent-soft); font-weight: 600; }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin: 18px 0;
+      }
+      .tip, .note, .warn {
+        border-left: 3px solid var(--accent);
+        background: rgba(201, 162, 39, 0.07);
+        border-radius: 0 8px 8px 0;
+        padding: 12px 16px;
+        margin: 16px 0;
+      }
+      .tip { border-color: #6a9f57; background: rgba(120, 180, 95, 0.08); }
+      .warn { border-color: var(--warn); background: rgba(224, 102, 60, 0.08); }
+      .tip b, .note b, .warn b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+      .tip b { color: #8ec874; }
+      .note b { color: var(--accent-soft); }
+      .warn b { color: var(--warn); }
+
+      table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+      th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+      td:first-child { white-space: nowrap; color: var(--text); font-weight: 600; }
+
+      .steps { counter-reset: step; list-style: none; padding-left: 0; }
+      .steps > li {
+        position: relative;
+        padding-left: 44px;
+        margin: 14px 0;
+        min-height: 30px;
+      }
+      .steps > li::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: -2px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #17171a;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+
+      .toplink { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--dim); text-decoration: none; }
+      footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+
+      @media (max-width: 860px) {
+        .wrap { grid-template-columns: 1fr; gap: 0; }
+        nav.toc { position: static; max-height: none; padding: 20px 0 0; }
+        nav.toc ol { columns: 2; font-size: 13px; }
+        main { padding-top: 20px; }
+        h1 { font-size: 27px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="toc" aria-label="Contents">
+        <div class="brand">Technurah <span>Weave CAD</span></div>
+        <div class="tag">User guide</div>
+        <ol>
+          <li><a href="#start">1. What this is</a></li>
+          <li><a href="#tour">2. The screen, at a glance</a></li>
+          <li><a href="#first">3. Your first fabric in 60 seconds</a></li>
+          <li><a href="#library">4. The weave library</a></li>
+          <li><a href="#draft">5. The draft — reading &amp; editing it</a></li>
+          <li><a href="#tools">6. Drawing tools</a></li>
+          <li><a href="#transforms">7. Transforms &amp; selections</a></li>
+          <li><a href="#yarn">8. Yarns &amp; colour</a></li>
+          <li><a href="#density">9. Density &amp; the cloth numbers</a></li>
+          <li><a href="#loom">10. The loom panel</a></li>
+          <li><a href="#weaving">11. Watch it being woven</a></li>
+          <li><a href="#navigate">12. Moving around the canvas</a></li>
+          <li><a href="#export">13. Exporting your work</a></li>
+          <li><a href="#save">14. Saving, opening &amp; WIF</a></li>
+          <li><a href="#phone">15. On a phone or tablet</a></li>
+          <li><a href="#keys">16. Keyboard shortcuts</a></li>
+          <li><a href="#glossary">17. Weaving words explained</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <p class="kicker">User Guide</p>
+        <h1>How to use Technurah Weave CAD</h1>
+        <p class="lede">
+          A friendly, start-to-finish walkthrough of every part of the app. No weaving
+          experience needed — if a word is unfamiliar, it is explained in
+          <a href="#glossary">plain English at the end</a>.
+        </p>
+
+        <!-- 1 -->
+        <section id="start">
+          <p class="kicker">Chapter 1</p>
+          <h2>What this is</h2>
+          <p>
+            Technurah Weave CAD lets you <strong>design woven fabric</strong> — the kind of cloth made
+            on a loom, where up-and-down threads (the <span class="term">warp</span>) cross
+            left-and-right threads (the <span class="term">weft</span>). You choose how the threads
+            cross, what colour and thickness they are, and how tightly they are packed. The app
+            shows you a realistic picture of the resulting cloth, tells you how it would be woven,
+            and can even animate it stitch by stitch.
+          </p>
+          <p>
+            It runs entirely in your browser. Nothing is uploaded anywhere — your designs stay on
+            your own machine unless you choose to export or share a file.
+          </p>
+          <div class="note">
+            <b>The one big idea</b>
+            Everything starts from the <span class="term">weave</span>: a grid saying, at each
+            crossing, whether the warp thread or the weft thread sits on top. Change that grid, or
+            the colours, or the thread spacing, and the fabric picture updates instantly.
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="tour">
+          <p class="kicker">Chapter 2</p>
+          <h2>The screen, at a glance</h2>
+          <p>On a computer, the screen has five areas:</p>
+          <table>
+            <tr><th>Area</th><th>Where</th><th>What it does</th></tr>
+            <tr><td>Toolbar</td><td>Top</td><td>Files, drawing tools, undo, copy/paste, and transforms.</td></tr>
+            <tr><td>Weave library</td><td>Left</td><td>Ready-made weaves to start from, and your colour sequence.</td></tr>
+            <tr><td>Draft</td><td>Centre-left</td><td>The editable grid of the weave, with the loom setup around it.</td></tr>
+            <tr><td>Fabric view</td><td>Centre</td><td>The realistic picture of the cloth. Drag to move, scroll to zoom.</td></tr>
+            <tr><td>Properties</td><td>Right</td><td>Repeat size, density, yarn settings, loom info, and cloth numbers.</td></tr>
+          </table>
+          <p>
+            Along the very bottom is a <strong>status bar</strong> (key numbers about your fabric)
+            and the <strong>weaving animation controls</strong>.
+          </p>
+        </section>
+
+        <!-- 3 -->
+        <section id="first">
+          <p class="kicker">Chapter 3</p>
+          <h2>Your first fabric in 60 seconds</h2>
+          <ol class="steps">
+            <li>On the left, under <strong>Twills</strong>, click <strong>2/2 twill</strong>. The centre fills with cloth showing a diagonal line.</li>
+            <li>In the <strong>Colour repeat</strong> section (left, lower down), click the little colour squares to cycle their colours. Watch the fabric change.</li>
+            <li>On the right, drag the <strong>Ends per inch</strong> slider. The threads pack tighter or looser.</li>
+            <li>At the bottom, click <strong>Weaving mode</strong>, then <strong>▶ Play</strong>, and watch the cloth being woven one row at a time.</li>
+            <li>Top-right of the status bar, click <strong>Export…</strong> to save a picture.</li>
+          </ol>
+          <p>That is the whole app in miniature. The rest of this guide explains each part properly.</p>
+        </section>
+
+        <!-- 4 -->
+        <section id="library">
+          <p class="kicker">Chapter 4</p>
+          <h2>The weave library</h2>
+          <p>
+            The left panel holds ready-made weaves, grouped into categories. Click a category
+            heading to open it, then click a weave to load it. Under each weave name you will see
+            its size and how many <span class="term">shafts</span> it needs (that is a measure of how
+            complex it is to weave).
+          </p>
+          <table>
+            <tr><th>Category</th><th>What is in it</th></tr>
+            <tr><td>Basic weaves</td><td>Plain weave, baskets, ribs — the simplest, sturdiest cloths.</td></tr>
+            <tr><td>Twills</td><td>The diagonal-line family: denim, herringbone, chevrons, diamonds.</td></tr>
+            <tr><td>Satins</td><td>Smooth, lustrous cloths where the crossings are scattered so no diagonal shows.</td></tr>
+            <tr><td>Dobby</td><td>Textured cloths like waffle.</td></tr>
+            <tr><td>Colour &amp; weave</td><td>Patterns that come from <em>colour</em>, not structure — houndstooth, gingham, log cabin.</td></tr>
+          </table>
+          <div class="note">
+            <b>The little "?" badge</b>
+            A weave marked with an orange <strong>?</strong> was generated by the app but has not yet
+            been checked by a human weaver. It is fine to explore, just treat its details as a
+            best-effort draft.
+          </div>
+          <div class="tip">
+            <b>Try this</b>
+            Open <strong>Colour &amp; weave → Houndstooth</strong>. The weave underneath is just a plain
+            2/2 twill — the famous tooth shape appears purely from alternating dark and light threads.
+            The status bar shows the weave repeats every 4 threads but the <em>pattern</em> repeats
+            every 8. That interaction between colour and structure is one of weaving's best tricks.
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="draft">
+          <p class="kicker">Chapter 5</p>
+          <h2>The draft — reading and editing it</h2>
+          <p>
+            The <span class="term">draft</span> is how weavers write down a fabric on paper. The app
+            shows all four of its parts together, and <strong>you can edit any of them</strong> —
+            change one and the others update to match.
+          </p>
+          <table>
+            <tr><th>Part</th><th>Position</th><th>Meaning</th></tr>
+            <tr><td>Interlacement</td><td>Bottom-left (big grid)</td><td>The cloth itself. A filled square means the warp thread is on top there; empty means the weft is on top.</td></tr>
+            <tr><td>Threading</td><td>Top-left</td><td>Which <span class="term">shaft</span> (thread-lifting frame) each warp thread is attached to.</td></tr>
+            <tr><td>Tie-up</td><td>Top-right</td><td>Which shafts each <span class="term">treadle</span> (foot pedal) lifts.</td></tr>
+            <tr><td>Treadling</td><td>Bottom-right</td><td>Which treadle is pressed for each row of weft.</td></tr>
+          </table>
+          <p>
+            To edit the cloth directly, just click squares in the big interlacement grid. To design
+            from the loom's point of view instead, click in the threading, tie-up, or treadling —
+            the cloth redraws to show what that loom setup would produce.
+          </p>
+          <div class="note">
+            <b>"Custom" and "loom setup" badges</b>
+            When you hand-edit, the little badge next to <strong>Draft</strong> changes from
+            <em>parametric</em> to <em>custom</em> (you edited the cloth) or <em>loom setup</em> (you
+            edited the threading/tie-up/treadling). It is just telling you the weave is now your own,
+            not one of the ready-made recipes.
+          </div>
+          <div class="tip">
+            <b>Keyboard &amp; screen readers</b>
+            Click the grid, then use the <kbd>arrow keys</kbd> to move a cursor and <kbd>Space</kbd>
+            to flip a square. The app announces "End 4, pick 3: warp up" as you go, so the editor
+            works without a mouse or without sight.
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section id="tools">
+          <p class="kicker">Chapter 6</p>
+          <h2>Drawing tools</h2>
+          <p>In the toolbar, choose a tool, then click or drag on the interlacement grid.</p>
+          <table>
+            <tr><th>Tool</th><th>Key</th><th>What it does</th></tr>
+            <tr><td>Select</td><td><kbd>V</kbd></td><td>Drag a rectangle to select part of the weave (for copy, transform, etc.).</td></tr>
+            <tr><td>Pencil</td><td><kbd>P</kbd></td><td>Paint squares "warp on top". Drag to paint a run.</td></tr>
+            <tr><td>Eraser</td><td><kbd>E</kbd></td><td>Paint squares "weft on top".</td></tr>
+            <tr><td>Toggle</td><td><kbd>T</kbd></td><td>Flip whatever a square currently is. (This is the default on touch screens.)</td></tr>
+            <tr><td>Fill</td><td><kbd>G</kbd></td><td>Flood-fill a connected area, like a paint bucket.</td></tr>
+          </table>
+        </section>
+
+        <!-- 7 -->
+        <section id="transforms">
+          <p class="kicker">Chapter 7</p>
+          <h2>Transforms &amp; selections</h2>
+          <p>
+            The transform buttons reshape the weave. With <strong>no selection</strong> they affect
+            the whole weave; with a <strong>selection</strong> (made with the Select tool) they
+            affect only that rectangle.
+          </p>
+          <table>
+            <tr><th>Button</th><th>Effect</th></tr>
+            <tr><td>Mirror</td><td>Flip left-to-right.</td></tr>
+            <tr><td>Flip</td><td>Flip top-to-bottom.</td></tr>
+            <tr><td>Rotate</td><td>Turn 90°. (A non-square selection can't rotate, so the button greys out.)</td></tr>
+            <tr><td>Invert</td><td>Swap warp-on-top for weft-on-top everywhere — shows the back of the cloth.</td></tr>
+            <tr><td>Point</td><td>Mirror-and-repeat the whole weave — turns a plain twill into a herringbone.</td></tr>
+          </table>
+          <p>Once something is selected you can also <strong>Copy</strong>, <strong>Cut</strong>, <strong>Paste</strong>, and <strong>Duplicate</strong> it, from the toolbar or with the usual shortcuts.</p>
+          <div class="tip">
+            <b>Everything is undoable</b>
+            Made a mess? <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd> undoes, and <kbd>⇧⌘Z</kbd> redoes. Undo goes
+            back a long way, so experiment freely.
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section id="yarn">
+          <p class="kicker">Chapter 8</p>
+          <h2>Yarns &amp; colour</h2>
+          <h3>Colour sequence</h3>
+          <p>
+            On the left, <strong>Colour repeat</strong> shows the sequence of coloured threads for
+            the warp (down) and weft (across). Click any square to change its colour. The app tiles
+            the sequence across the whole cloth, so a short sequence like red-red-blue makes stripes.
+          </p>
+          <h3>Yarn settings</h3>
+          <p>On the right, under <strong>Yarn</strong>, sliders change how the threads look and behave. These apply to all the threads at once.</p>
+          <table>
+            <tr><th>Setting</th><th>Meaning</th></tr>
+            <tr><td>Count (Ne)</td><td>Thread thickness, in the cotton-count system. <em>Higher number = finer thread.</em></td></tr>
+            <tr><td>Twist (tpi)</td><td>How tightly the fibres are twisted. Adds a subtle diagonal sheen.</td></tr>
+            <tr><td>Flatten</td><td>How much the weave squashes the round thread into an oval. Higher values close up the gaps between threads.</td></tr>
+            <tr><td>Sheen</td><td>How shiny the thread is (silk high, wool low).</td></tr>
+            <tr><td>Roughness</td><td>How soft or hard the highlight looks.</td></tr>
+          </table>
+          <h3>Yarn texture</h3>
+          <p>
+            Under the sliders, <strong>Add texture…</strong> lets you load an image (a melange, a
+            slub, a print) that is wrapped along the threads. <strong>Texture scale</strong> controls
+            how often it repeats, and <strong>Delete</strong> removes it. Your image is processed
+            inside your browser and stored inside the project file.
+          </p>
+        </section>
+
+        <!-- 9 -->
+        <section id="density">
+          <p class="kicker">Chapter 9</p>
+          <h2>Density &amp; the cloth numbers</h2>
+          <p>
+            <strong>Density</strong> is how many threads are packed into an inch: <span class="term">Ends per inch</span>
+            (warp) and <span class="term">Picks per inch</span> (weft). Raise them and the cloth
+            becomes tighter and heavier; lower them and it becomes open and gauzy.
+          </p>
+          <p>The <strong>Cloth</strong> section reports what your fabric would actually be, calculated from the structure, threads, and density:</p>
+          <table>
+            <tr><th>Number</th><th>What it tells you</th></tr>
+            <tr><td>Weight</td><td>Grams per square metre (and ounces per square yard) — how heavy the cloth is.</td></tr>
+            <tr><td>Cover factor</td><td>How fully the threads cover the area. Near 28 means packed solid.</td></tr>
+            <tr><td>Crimp</td><td>How much extra thread is used because it waves over and under.</td></tr>
+            <tr><td>Yarn diameter / spacing</td><td>The real millimetre size of a thread and the gap it sits in.</td></tr>
+            <tr><td>Packing</td><td>Thread width versus its slot. Over 100% means the threads physically cannot fit.</td></tr>
+          </table>
+          <div class="warn">
+            <b>Orange warnings</b>
+            If the app thinks the cloth cannot really be woven — threads jammed too tight, too open
+            to hold together, or floats too long and snaggy — it says so in orange under the Cloth
+            numbers. These are gentle guidance, not errors; the design still works on screen.
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section id="loom">
+          <p class="kicker">Chapter 10</p>
+          <h2>The loom panel</h2>
+          <p>
+            The <strong>Loom</strong> section (right) tells you how your design would be set up on a
+            real loom. You can also set the number of <strong>Shafts</strong> and <strong>Treadles</strong>
+            here to design within the limits of a specific loom.
+          </p>
+          <table>
+            <tr><td>Shafts needed</td><td>The minimum this weave truly requires. If it says "some unused", you have set up more than you need.</td></tr>
+            <tr><td>Threading</td><td>"Straight draw" is the simplest possible setup; "pointed / custom" means something fancier.</td></tr>
+            <tr><td>Loom</td><td><em>plain</em> (2 shafts), <em>shaft</em> (a normal floor/table loom), or <em>jacquard</em> (needs a machine that controls every thread individually).</td></tr>
+          </table>
+          <p>The <strong>Structure</strong> section just above lets you change the <strong>repeat size</strong> — how many threads before the pattern starts over. Growing it gives you more room to draw.</p>
+        </section>
+
+        <!-- 11 -->
+        <section id="weaving">
+          <p class="kicker">Chapter 11</p>
+          <h2>Watch it being woven</h2>
+          <p>
+            This is the part built for learning. Click <strong>Weaving mode</strong> at the bottom.
+            The view switches to a loom seen from the side, and a diagram shows exactly what happens
+            as each row of weft is added.
+          </p>
+          <table>
+            <tr><th>Control</th><th>Does</th></tr>
+            <tr><td>▶ Play / ❚❚ Pause</td><td>Run or stop the animation.</td></tr>
+            <tr><td>▶▶ / ◀◀</td><td>Step forward or back one whole row (pick).</td></tr>
+            <tr><td>⏭ / ⏮</td><td>Step one <em>phase</em> — the four small stages of making one row.</td></tr>
+            <tr><td>speed</td><td>Slow it right down to study it, or speed it up.</td></tr>
+            <tr><td>loop</td><td>Keep weaving so the cloth builds up, or stop after one repeat.</td></tr>
+            <tr><td>↺</td><td>Start again from the first row.</td></tr>
+          </table>
+          <p>
+            The four phases named on screen are: <span class="term">shed forming</span> (the shafts
+            lift to split the warp open), <span class="term">weft insertion</span> (the thread is
+            carried across), <span class="term">beat-up</span> (the new thread is pushed snug), and
+            <span class="term">shed closing</span> (the shafts drop, locking it in). The shafts that
+            rise are exactly the ones your design calls for — so what you watch is what a real loom
+            would do.
+          </p>
+        </section>
+
+        <!-- 12 -->
+        <section id="navigate">
+          <p class="kicker">Chapter 12</p>
+          <h2>Moving around the canvas</h2>
+          <ul>
+            <li><strong>Move:</strong> drag the fabric with the mouse (or one finger on touch).</li>
+            <li><strong>Zoom:</strong> scroll the wheel (or pinch on touch).</li>
+          </ul>
+          <p>In the bottom-right of the status bar are the view controls:</p>
+          <table>
+            <tr><td>Fit repeat</td><td>Frame exactly one full pattern tile.</td></tr>
+            <tr><td>Fit cloth</td><td>Zoom out to see the pattern across many repeats.</td></tr>
+            <tr><td>Fit selection</td><td>Frame just the part you have selected.</td></tr>
+            <tr><td>− / % / +</td><td>Zoom out, current zoom (click for actual size), zoom in.</td></tr>
+            <tr><td>Grid</td><td>Show a faint line between every thread.</td></tr>
+            <tr><td>Guides</td><td>Outline the pattern tile that will repeat when printed.</td></tr>
+          </table>
+          <p>Shortcut: <kbd>⌘0</kbd> (or <kbd>Ctrl+0</kbd>) fits the pattern to the screen at any time.</p>
+        </section>
+
+        <!-- 13 -->
+        <section id="export">
+          <p class="kicker">Chapter 13</p>
+          <h2>Exporting your work</h2>
+          <p>Click <strong>Export…</strong> (bottom-right). Choose <em>what</em> to export and in <em>which format</em>.</p>
+          <h3>What to export</h3>
+          <ul>
+            <li><strong>One repeat</strong> — a single pattern tile that lines up seamlessly if tiled. Set how many repeats to lay out so the image is big enough to see.</li>
+            <li><strong>A piece of cloth</strong> — a specific size (with paper-size buttons like A4).</li>
+            <li><strong>What I can see</strong> — exactly the view currently on screen.</li>
+          </ul>
+          <h3>Format</h3>
+          <table>
+            <tr><td>PNG</td><td>Photo-realistic. Can have a transparent background.</td></tr>
+            <tr><td>JPEG</td><td>Photo-realistic, smaller file, no transparency.</td></tr>
+            <tr><td>SVG</td><td>Vector and editable — but flat colours, not photo-realistic.</td></tr>
+            <tr><td>PDF</td><td>The cloth at true size, <strong>plus a full spec sheet</strong> of every number a mill would need.</td></tr>
+          </table>
+          <p>
+            <strong>Resolution</strong> sets the detail: 96 for screen, 300 for printing. Big print
+            exports are rendered in tiles automatically, so even a large sheet comes out correctly.
+            The dialog shows the final pixel size before you commit.
+          </p>
+        </section>
+
+        <!-- 14 -->
+        <section id="save">
+          <p class="kicker">Chapter 14</p>
+          <h2>Saving, opening &amp; sharing</h2>
+          <table>
+            <tr><td>Save</td><td>Downloads your project as a <strong>.twz</strong> file — the complete design, to reopen later.</td></tr>
+            <tr><td>Open…</td><td>Opens a <strong>.twz</strong> project, or a <strong>.wif</strong> from other weaving software.</td></tr>
+            <tr><td>WIF</td><td>Exports a <strong>.wif</strong> file that programs like Fiberworks and WeavePoint can read.</td></tr>
+            <tr><td>Projects</td><td>Lists everything auto-saved in this browser, to reopen with one click.</td></tr>
+          </table>
+          <div class="tip">
+            <b>Autosave has your back</b>
+            The little <strong>saving… / saved</strong> label by the menu means your work is being
+            kept in this browser automatically. If the tab crashes or you close it, your latest
+            design is waiting under <strong>Projects</strong> when you return. To keep a permanent
+            copy or move it to another computer, use <strong>Save</strong>.
+          </div>
+          <div class="warn">
+            <b>Where files live</b>
+            Auto-saved projects live <em>in this browser on this computer only</em> — they are not in
+            the cloud. Clearing your browser data removes them. Use <strong>Save</strong> for anything
+            you cannot afford to lose.
+          </div>
+        </section>
+
+        <!-- 15 -->
+        <section id="phone">
+          <p class="kicker">Chapter 15</p>
+          <h2>On a phone or tablet</h2>
+          <p>
+            On a small screen the app becomes a focused, one-panel-at-a-time app with a
+            <strong>tab bar along the bottom</strong>:
+          </p>
+          <table>
+            <tr><td>Fabric</td><td>The full-screen cloth picture.</td></tr>
+            <tr><td>Draft</td><td>Edit the weave, with big finger-friendly squares.</td></tr>
+            <tr><td>Weaves</td><td>The weave library and colours.</td></tr>
+            <tr><td>Cloth</td><td>Density, yarn, loom, and the cloth numbers.</td></tr>
+            <tr><td>Weave it</td><td>The weaving animation.</td></tr>
+          </table>
+          <ul>
+            <li><strong>Tap</strong> a square in the draft to flip it.</li>
+            <li><strong>One finger</strong> moves the fabric; <strong>two fingers pinch</strong> to zoom.</li>
+            <li>The menu (☰, top-left) holds Open, Save, WIF, and Projects.</li>
+          </ul>
+          <p>A tablet gets the full layout, with the side panels tucked into drawers you open with the <strong>Weaves</strong> and <strong>Cloth</strong> buttons.</p>
+        </section>
+
+        <!-- 16 -->
+        <section id="keys">
+          <p class="kicker">Chapter 16</p>
+          <h2>Keyboard shortcuts</h2>
+          <p>On Windows/Linux, use <kbd>Ctrl</kbd> wherever a <kbd>⌘</kbd> is shown.</p>
+          <table>
+            <tr><th>Keys</th><th>Action</th></tr>
+            <tr><td><kbd>V</kbd> <kbd>P</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>G</kbd></td><td>Select, Pencil, Eraser, Toggle, Fill tool</td></tr>
+            <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / Redo</td></tr>
+            <tr><td><kbd>⌘C</kbd> <kbd>⌘X</kbd> <kbd>⌘V</kbd></td><td>Copy, Cut, Paste the selection</td></tr>
+            <tr><td><kbd>⌘D</kbd></td><td>Duplicate the selection</td></tr>
+            <tr><td><kbd>⌘A</kbd></td><td>Select the whole weave</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Clear the selection</td></tr>
+            <tr><td><kbd>Delete</kbd></td><td>Clear the selected squares</td></tr>
+            <tr><td><kbd>⌘0</kbd></td><td>Fit the pattern to the screen</td></tr>
+            <tr><td><kbd>⌘+</kbd> / <kbd>⌘−</kbd></td><td>Zoom in / out</td></tr>
+            <tr><td><kbd>Arrows</kbd> + <kbd>Space</kbd></td><td>Move the grid cursor and flip a square (click the grid first)</td></tr>
+          </table>
+        </section>
+
+        <!-- 17 -->
+        <section id="glossary">
+          <p class="kicker">Chapter 17</p>
+          <h2>Weaving words explained</h2>
+          <table>
+            <tr><td>Warp</td><td>The threads that run up-and-down, held taut on the loom before weaving starts.</td></tr>
+            <tr><td>Weft</td><td>The threads carried side-to-side, over and under the warp. Also called "pick" (one weft row = one pick).</td></tr>
+            <tr><td>End</td><td>A single warp thread.</td></tr>
+            <tr><td>Pick</td><td>A single weft row.</td></tr>
+            <tr><td>Interlacement</td><td>The pattern of which thread is on top at each crossing — the heart of the weave.</td></tr>
+            <tr><td>Repeat</td><td>The smallest block of pattern that tiles to make the whole cloth.</td></tr>
+            <tr><td>Shaft</td><td>A frame on the loom that lifts a group of warp threads together.</td></tr>
+            <tr><td>Treadle</td><td>A foot pedal that lifts a chosen set of shafts.</td></tr>
+            <tr><td>Shed</td><td>The temporary gap opened in the warp for the weft to pass through.</td></tr>
+            <tr><td>Float</td><td>A thread passing over several others without binding — long floats make cloth softer but snaggier.</td></tr>
+            <tr><td>Sett / density</td><td>How many threads per inch — how tightly the cloth is packed.</td></tr>
+            <tr><td>Count</td><td>Thread thickness. In the Ne system used here, a bigger number means a finer thread.</td></tr>
+            <tr><td>Draft</td><td>The weaver's written recipe: threading, tie-up, treadling, and the resulting cloth.</td></tr>
+          </table>
+          <p class="toplink"><a href="#start">↑ Back to the top</a></p>
+        </section>
+
+        <footer>
+          Technurah Weave CAD — user guide. This page works offline; it is part of the app.
+          Close this tab to return to your design.<br /><br />
+          Built by <strong>Shafik</strong>, a software engineer with a textile-engineering
+          background. See the <strong>About</strong> button in the app to get in touch.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

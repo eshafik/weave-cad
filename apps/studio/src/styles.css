@@ -1,0 +1,1332 @@
+:root {
+  --bg: #17171a;
+  --panel: #1e1e22;
+  --line: #303036;
+  --text: #d8d8dd;
+  --dim: #9c9ca8;
+  --accent: #c9a227;
+  --warn: #e0663c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overscroll-behavior: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* --- toolbar ------------------------------------------------------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  height: 44px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  overflow-x: auto;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+  height: 100%;
+}
+
+.tool {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  padding: 4px 8px;
+  min-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tool:hover:not(:disabled) {
+  background: #2b2b31;
+}
+.tool.active {
+  background: #35353d;
+  border-color: var(--accent);
+}
+.tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.repeat-size {
+  gap: 2px;
+}
+.repeat-size b {
+  min-width: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dim {
+  color: var(--dim);
+}
+
+/* --- layout -------------------------------------------------------------- */
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  width: 240px;
+  flex: none;
+  background: var(--panel);
+  padding: 12px;
+  overflow-y: auto;
+}
+.panel.left {
+  border-right: 1px solid var(--line);
+}
+.panel.right {
+  border-left: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  margin: 16px 0 8px;
+  font-weight: 600;
+}
+h2:first-child {
+  margin-top: 0;
+}
+
+.weave {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text);
+  padding: 6px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.weave:hover {
+  background: #26262b;
+}
+.weave.active {
+  background: #2e2e35;
+  border-color: var(--accent);
+}
+
+.note {
+  color: var(--dim);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+/* --- stage: draft beside fabric ------------------------------------------ */
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.draft-pane {
+  width: 340px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: #131316;
+}
+
+.draft-pane header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.draft-pane h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 6px;
+  color: var(--dim);
+}
+.badge.baked {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.draft-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+}
+
+.draft-editor canvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.draft-editor canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.draft-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.draft-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sw {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line);
+}
+.sw.thread {
+  background: #c9a227;
+}
+.sw.tie {
+  background: #7a8fb8;
+}
+.sw.inter {
+  background: #e8e8ee;
+}
+
+.fabric-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #0e0e10;
+}
+
+.fabric-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.fabric-canvas:active {
+  cursor: grabbing;
+}
+
+.error {
+  padding: 24px;
+  color: var(--warn);
+}
+
+/* --- controls ------------------------------------------------------------ */
+.slider {
+  display: block;
+  margin-bottom: 10px;
+}
+.slider span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+.slider b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.repeat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.repeat-label {
+  font-size: 10px;
+  color: var(--dim);
+  width: 30px;
+  text-transform: uppercase;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  font-size: 11px;
+}
+.metrics dt {
+  color: var(--dim);
+}
+.metrics dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- status bar ---------------------------------------------------------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 26px;
+  padding: 0 14px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  flex: none;
+  overflow-x: auto;
+}
+.statusbar b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.statusbar em {
+  color: var(--accent);
+  font-style: normal;
+}
+.spacer {
+  flex: 1;
+}
+.hint {
+  white-space: nowrap;
+}
+.warn {
+  color: var(--warn);
+}
+
+@media (max-width: 1100px) {
+  .panel {
+    width: 200px;
+  }
+  .draft-pane {
+    width: 280px;
+  }
+}
+
+/* --- loom view + transport ----------------------------------------------- */
+/* A sibling of the canvas, not an overlay: the newest cloth appears just above
+   the fell, exactly where an overlay would have hidden it. */
+.loom-strip {
+  height: 190px;
+  flex: none;
+  background: #131316;
+  border-top: 1px solid var(--line);
+}
+
+.loom-view {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  min-height: 52px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  flex: none;
+  overflow-x: auto;
+}
+
+.tool.play {
+  min-width: 84px;
+  font-weight: 600;
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.speed input {
+  width: 90px;
+  accent-color: var(--accent);
+}
+.speed b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+}
+
+.loop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--dim);
+  accent-color: var(--accent);
+}
+
+.phase-readout {
+  flex: 1;
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.phase-steps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.step {
+  font-size: 10px;
+  color: var(--dim);
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.step.on {
+  color: #17171a;
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.phase-desc {
+  font-size: 11px;
+  color: var(--dim);
+}
+.phase-desc b {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The animation must never auto-play for someone who has asked it not to. */
+  .transport .tool.play::after {
+    content: '';
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.stepper span {
+  flex: 1;
+}
+.stepper b {
+  color: var(--text);
+  min-width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.stepper .tool {
+  padding: 0 7px;
+  min-height: 22px;
+  border-color: var(--line);
+}
+
+/* --- weave library ------------------------------------------------------- */
+.library {
+  margin-bottom: 8px;
+}
+.lib-cat {
+  border-bottom: 1px solid var(--line);
+}
+.lib-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  padding: 7px 2px;
+  cursor: pointer;
+  text-align: left;
+}
+.lib-head:hover {
+  color: var(--accent);
+}
+.caret {
+  display: inline-block;
+  transition: transform 0.12s;
+  color: var(--dim);
+  font-size: 9px;
+}
+.caret.open {
+  transform: rotate(90deg);
+}
+.lib-count {
+  margin-left: auto;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.lib-list {
+  padding-bottom: 6px;
+}
+.weave-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.weave-meta {
+  display: block;
+  font-size: 10px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.unverified {
+  font-style: normal;
+  font-size: 9px;
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--warn);
+  color: #17171a;
+  font-weight: 700;
+}
+
+.sel-readout {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.warnings {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+}
+.warnings li {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding: 4px 0 4px 7px;
+  margin-bottom: 5px;
+  background: rgba(224, 102, 60, 0.07);
+}
+
+/* --- export dialog -------------------------------------------------------- */
+.export-btn {
+  background: var(--accent);
+  color: #17171a;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.modal h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.modal h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  margin: 14px 0 8px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.choice {
+  text-align: left;
+  background: #26262b;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.choice:hover {
+  border-color: #4a4a55;
+}
+.choice.active {
+  border-color: var(--accent);
+  background: #2f2f36;
+}
+.choice b {
+  display: block;
+  font-size: 12px;
+}
+.choice span {
+  display: block;
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.field-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.field-row input[type='number'],
+.field-row select {
+  background: #17171a;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 7px;
+  min-width: 110px;
+}
+.field-row .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  accent-color: var(--accent);
+  font-size: 11px;
+}
+.papers {
+  display: flex;
+  gap: 3px;
+}
+
+.plan {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.plan b {
+  color: var(--text);
+}
+
+.modal-error {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding: 6px 8px;
+  background: rgba(224, 102, 60, 0.08);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+.tool.primary {
+  background: var(--accent);
+  color: #17171a;
+  font-weight: 600;
+}
+.tool.primary:hover:not(:disabled) {
+  background: #dab32c;
+}
+
+.hint-inline {
+  flex: 1;
+  min-width: 200px;
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.4;
+}
+
+/* --- file menu / projects ------------------------------------------------- */
+.autosave {
+  font-size: 10px;
+  color: var(--dim);
+  min-width: 46px;
+}
+.autosave.on {
+  color: #86bd6a;
+}
+
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c2c33;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  padding: 10px 34px 10px 14px;
+  font-size: 12px;
+  max-width: 560px;
+  z-index: 60;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.toast-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+.project-list li {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.project {
+  flex: 1;
+  text-align: left;
+  background: #26262b;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.project:hover {
+  border-color: var(--accent);
+}
+.project b {
+  display: block;
+  font-size: 12px;
+}
+.project span {
+  display: block;
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* =========================================================================
+   MOBILE SHELL — a different app, not a squeezed desktop.
+   ========================================================================= */
+.app.mobile {
+  /* Respect the notch and the home indicator. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+.mobile-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.mobile-bar .tool {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 17px;
+}
+.mobile-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobile-bar .export-btn {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.mobile-menu {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  flex: none;
+}
+.mobile-menu .group {
+  border: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  height: auto;
+  gap: 6px;
+}
+.mobile-menu .tool {
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+.mobile-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0e0e10;
+  overflow: hidden;
+}
+
+.mobile-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+/* Everything you can tap is at least 44px on a touch screen. */
+.mobile-panel .weave,
+.mobile-panel .lib-head {
+  min-height: 44px;
+}
+.mobile-panel .swatch {
+  width: 34px;
+  height: 34px;
+}
+.mobile-panel .slider input[type='range'] {
+  height: 34px;
+}
+.mobile-panel .stepper .tool {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-draft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mobile-tools {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  overflow-x: auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  -webkit-overflow-scrolling: touch;
+}
+.touch-tool {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #26262b;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.touch-tool.active {
+  background: var(--accent);
+  color: #17171a;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.touch-tool:disabled {
+  opacity: 0.35;
+}
+.mobile-draft-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-loom {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mobile-loom-fabric {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.mobile-loom-view {
+  height: 150px;
+  flex: none;
+  background: #131316;
+  border-top: 1px solid var(--line);
+}
+.mobile-loom .transport {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mobile-loom .transport .tool {
+  min-width: 44px;
+  min-height: 44px;
+}
+.mobile-loom .phase-readout {
+  flex-basis: 100%;
+  border-left: 0;
+  padding-left: 0;
+}
+
+.mobile-status {
+  display: flex;
+  gap: 14px;
+  padding: 7px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  flex: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.mobile-status b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.mobile-status .accent b {
+  color: var(--accent);
+}
+
+.tabbar {
+  display: flex;
+  flex: none;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  justify-content: center;
+  background: none;
+  border: 0;
+  border-top: 2px solid transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.tab.active {
+  color: var(--accent);
+  border-top-color: var(--accent);
+}
+.tab-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* --- tablet: panels become drawers ---------------------------------------- */
+.tablet-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  flex: none;
+}
+.tablet-tabs .tool {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.drawer {
+  position: fixed;
+  right: 0;
+  top: 44px;
+  bottom: 0;
+  width: min(340px, 85vw);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 40;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.4);
+}
+.drawer-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 22px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* The animation never starts on its own for someone who asked for less motion.
+   The transport still works -- they can step through it deliberately. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The tab bar already says you are weaving; a "Weaving mode" toggle inside the
+   loom tab is a button that turns off the screen you are looking at. */
+.mobile-loom .transport > .tool:first-child {
+  display: none;
+}
+.mobile-loom .transport {
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: auto;
+  padding: 8px 10px 10px;
+  gap: 6px 10px;
+  overflow: visible;
+}
+/* The base .group is height:100%, which in a wrapping column stretches the whole
+   transport into a wall of dead space. */
+.mobile-loom .transport .group {
+  height: auto;
+  border-left: 0;
+  padding-left: 0;
+  justify-content: center;
+  flex-basis: 100%;
+}
+.mobile-loom .speed {
+  order: 3;
+}
+.mobile-loom .loop-toggle {
+  order: 3;
+  min-height: 44px;
+}
+/* The phase name and its explanation are the whole point of the loom view for a
+   student. They must never be the thing that gets clipped. */
+.mobile-loom .phase-readout {
+  order: 4;
+  flex-basis: 100%;
+  border-left: 0;
+  padding-left: 0;
+  text-align: center;
+}
+.mobile-loom .phase-steps {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mobile-loom .phase-desc {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.view-bar .zoom-readout {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* --- crash screen --------------------------------------------------------- */
+.crash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+  z-index: 100;
+}
+.crash-box {
+  max-width: 560px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn);
+  border-radius: 8px;
+  padding: 24px;
+}
+.crash h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.crash p {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.crash-actions {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+.crash-actions .tool {
+  min-height: 40px;
+  padding: 0 16px;
+  border-color: var(--line);
+}
+.crash-details {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.crash-details summary {
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.crash-details pre {
+  margin-top: 8px;
+  padding: 10px;
+  background: #131316;
+  border-radius: 4px;
+  overflow: auto;
+  max-height: 220px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* The view controls live in the status bar, beside the zoom they change --
+   putting them in the toolbar overflowed it and pushed the tools out of reach. */
+.statusbar .view-bar {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+  gap: 2px;
+  height: auto;
+}
+.statusbar .view-bar .tool {
+  min-height: 20px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.texture-control {
+  margin-bottom: 10px;
+}
+.texture-buttons {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.texture-buttons .tool {
+  border-color: var(--line);
+  min-height: 30px;
+}
+
+/* --- about / contact ------------------------------------------------------ */
+.modal.about {
+  max-width: 440px;
+}
+.about-blurb {
+  color: var(--dim);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.about-card {
+  background: #22222a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+.about-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+.about-role {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.about-role a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.about-role a:hover {
+  text-decoration: underline;
+}
+.about-story {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 14px 0;
+}
+.about-edu {
+  margin: 14px 0 18px;
+  font-size: 12px;
+}
+.about-edu dt {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+.about-edu dd {
+  margin: 2px 0;
+  color: var(--dim);
+}
+.about-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  min-height: 44px;
+}
+.about-link span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+}
+.about-link em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.about-link.linkedin {
+  background: #0a66c2;
+}
+.about-link.linkedin span {
+  background: #fff;
+  color: #0a66c2;
+}
+.about-link.whatsapp {
+  background: #25d366;
+  color: #06331a;
+}
+.about-link.whatsapp span {
+  background: #06331a;
+  color: #25d366;
+}
+.about-link:hover {
+  filter: brightness(1.08);
+}

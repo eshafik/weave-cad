@@ -1,4 +1,5 @@
 # Technurah Weave CAD
+## LIVE URL: https://weave-cad.technurah.com
 
 **Design, visualise, animate and export woven fabric — entirely in the browser.**
 
@@ -242,18 +243,6 @@ easy.
 
 Released under the **MIT License** — see [`LICENSE`](LICENSE). You may use, modify, and
 distribute this freely, including commercially, with attribution.
-
----
-
-## Author
-
-**Shafik** — Lead Software Engineer at [Mevrik](https://www.mevrik.com), with a BSc in
-Textile Engineering (DUET) and an MSc in Computer Science (Jahangirnagar University).
-
-- LinkedIn: [in/shafikte](https://www.linkedin.com/in/shafikte/)
-- WhatsApp: [+880 1740 999768](https://wa.me/8801740999768)
-
-The same details are in the app under **About**.
 
 ---
 
